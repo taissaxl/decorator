@@ -1,0 +1,56 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+package org.example {
+
+    package decorator {
+
+        interface ServicoPet {
+            + float getPreco()
+            + String getDescricao()
+        }
+
+        class Banho implements ServicoPet {
+            - float preco
+            + Banho()
+            + Banho(float preco)
+            + float getPreco()
+            + String getDescricao()
+        }
+
+        abstract class ServicoPetDecorator implements ServicoPet {
+            - ServicoPet servico
+            + ServicoPetDecorator(ServicoPet servico)
+            # String getNomeExtra()
+            # float getAcrescimo()
+            + float getPreco()
+            + String getDescricao()
+        }
+
+        class Tosa extends ServicoPetDecorator {
+            + Tosa(ServicoPet servico)
+            # String getNomeExtra()
+            # float getAcrescimo()
+        }
+
+        class EscovacaoPelagem extends ServicoPetDecorator {
+            + EscovacaoPelagem(ServicoPet servico)
+            # String getNomeExtra()
+            # float getAcrescimo()
+        }
+
+        class CorteUnhas extends ServicoPetDecorator {
+            + CorteUnhas(ServicoPet servico)
+            # String getNomeExtra()
+            # float getAcrescimo()
+        }
+
+        ServicoPet <|.. Banho
+        ServicoPet <|.. ServicoPetDecorator
+        ServicoPetDecorator <|-- Tosa
+        ServicoPetDecorator <|-- EscovacaoPelagem
+        ServicoPetDecorator <|-- CorteUnhas
+        ServicoPetDecorator o--> ServicoPet : servico
+    }
+}
+@enduml
